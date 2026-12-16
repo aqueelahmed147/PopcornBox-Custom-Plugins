@@ -1823,7 +1823,6 @@ class Scraper:
     name = "BollyFlix"
     version = "1.0.0"
     description = "Bollywood, Hollywood, Dual Audio, and web series from Bollyflix."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

@@ -1891,7 +1891,6 @@ class Scraper:
     name = "DudeFilms"
     version = "1.0.0"
     description = "Bollywood, Hollywood, and regional movies from DudeFilms."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

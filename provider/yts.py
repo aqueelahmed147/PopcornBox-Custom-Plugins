@@ -45,7 +45,6 @@ class Scraper:
     name = "YTS"
     version = "1.2.0"
     description = "Catalogs (Trending, Popular, Top Rated) and torrent streams from YTS and Popcorn Time"
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ['stream', 'catalog']
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

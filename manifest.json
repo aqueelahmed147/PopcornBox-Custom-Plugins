@@ -2,7 +2,6 @@
   "type": "popcornbox-python",
   "name": "PopcornBox Plugins",
   "version": "1.0.0",
-  "author": "Aqueel Ahmed",
   "description": "Custom stream and catalog plugins for PopcornBox",
   "plugins": [
     {
@@ -10,7 +9,7 @@
       "name": "4KHDHub",
       "filename": "provider/4khdhub.py",
       "version": "1.0.0",
-      "sha256": "65d35060434167f7eafbcd6ab15e20dde4948af78500ddcd6828aac2afcbcb76",
+      "sha256": "bbaf8aa48a2f74a9fbdaf5f0f4bb98a44f074676bbb9ea3de81ec9a36b3d7889",
       "description": "4K UHD, 1080p, and HEVC movies and web series from FourKHDHub.",
       "media_types": [
         "movie",
@@ -26,7 +25,7 @@
       "name": "9KMovies",
       "filename": "provider/9kmovies.py",
       "version": "1.0.0",
-      "sha256": "b3bba6e9dcb5045d6eb5c336ec73434a696c604e515d1efbdc143e78b4618ca9",
+      "sha256": "a3b43394cd8e7187ec8de2d339b679f6e5b1868261cec6de165c2d12294beb88",
       "description": "Hindi, Bollywood, South dubbed movies and series from 9kMovies.",
       "media_types": [
         "movie",
@@ -42,7 +41,7 @@
       "name": "BollyFlix",
       "filename": "provider/bollyflix.py",
       "version": "1.0.0",
-      "sha256": "1813dec88d19cdec2b4182ec52afdc6beacc93afb3da24c36f6270b737ef50dc",
+      "sha256": "4363d05a863e1968562224e4946c46753b52985657db32a5fe3a70ef7281f74a",
       "description": "Bollywood, Hollywood, Dual Audio, and web series from Bollyflix.",
       "media_types": [
         "movie",
@@ -58,7 +57,7 @@
       "name": "CastleTV",
       "filename": "provider/castletv.py",
       "version": "1.0.0",
-      "sha256": "c6bbe60b92fc1f250cbf4b7f04e5086ebd9ddeda1d71d56e002488597eb7de59",
+      "sha256": "04b7e41b53759701e30ccfb96ec17614e82c05b2bf9f93e7f5aa073e319825c9",
       "description": "Turkish, Asian, and international movies and series from CastleTV.",
       "media_types": [
         "movie",
@@ -74,7 +73,7 @@
       "name": "CineDoze",
       "filename": "provider/cinedoze.py",
       "version": "1.0.0",
-      "sha256": "02f6af961b76e3981c111afda0c4886805403078dd1f87d62391629473f42a01",
+      "sha256": "facf6ad7c6287731881d8995f52ceba7528bcd6566bae87cf4082f4cb765d7a6",
       "description": "Hindi, South Indian, and Hollywood movies and series from CineDoze.",
       "media_types": [
         "movie",
@@ -90,7 +89,7 @@
       "name": "CineJoy",
       "filename": "provider/cinejoy.py",
       "version": "1.0.0",
-      "sha256": "41b79498065680f322ebeb2bc600ec1c3c91f469ceffcd9b9c61f25cc448980d",
+      "sha256": "0ca800b5c831aba6496424a07d449f12f309a4e5e1bbdbdf5c23dafca58d23e8",
       "description": "Movie and series streams from luffy's Cinejoy provider (requires wasmtime and cryptography).",
       "media_types": [
         "movie",
@@ -106,7 +105,7 @@
       "name": "CNCVerse",
       "filename": "provider/cncverse.py",
       "version": "1.0.0",
-      "sha256": "ece587d4ac6a27c9b28661bd47d314789ac42eb849e45a8afe2712dc40ccdfd8",
+      "sha256": "92b11f33d22b00fac285f43ad1286c51bfaa204dbba0506f8e7706993d5699c8",
       "description": "Movies, series, and cartoons from CNCVerse.",
       "media_types": [
         "movie",
@@ -121,7 +120,7 @@
       "name": "DudeFilms",
       "filename": "provider/dudefilms.py",
       "version": "1.0.0",
-      "sha256": "784224516cb3b95b01d3b5c5ae7140a001c76177183b6001e27039926c7684a8",
+      "sha256": "dca298e7c77a947b80d81b4ad56a52c718fb5a9c053337328c29def6a1b41ef7",
       "description": "Bollywood, Hollywood, and regional movies from DudeFilms.",
       "media_types": [
         "movie",
@@ -137,7 +136,7 @@
       "name": "Einthusan",
       "filename": "provider/einthusan.py",
       "version": "1.1.0",
-      "sha256": "a0999b8980b10464d8e90f156815732453c4b815b3a4b849d37057eaef410ddd",
+      "sha256": "fe57ca4f286d0889d65649e1679fd11d800ec429ab6324f873ed851e4f89db32",
       "description": "Catalogs and direct MP4/HLS streams from Einthusan across Hindi, Tamil, Telugu, Malayalam, Kannada, and Bengali.",
       "media_types": [
         "movie",
@@ -153,7 +152,7 @@
       "name": "HDHub4u",
       "filename": "provider/hdhub4u.py",
       "version": "1.0.0",
-      "sha256": "3dfad80ae20a8dd94f3bb9468abad61edfc313ba5c00d47ed3c83a04603f4c22",
+      "sha256": "6ce8b3b772d722d9a5f1615e5ac7c3abf39d0894351b1f0a49ddda3678cf0122",
       "description": "Bollywood, Hollywood, and South Hindi Dubbed movies from HDhub4u.",
       "media_types": [
         "movie",
@@ -168,8 +167,8 @@
       "id": "custom.imdbplay",
       "name": "IMDbPlay",
       "filename": "provider/imdbplay.py",
-      "version": "1.1.0",
-      "sha256": "b21357036d131138fb13a9dcd36af26c5b769e20f044cf38c2e37d8a681df36e",
+      "version": "1.2.0",
+      "sha256": "882114ec10b577548d0ddc3b5b38a37f19c5f882c1b65f1af9e7adac82b48446",
       "description": "Direct streams (VidBolt servers) used by imdbplay.tech, looked up by TMDB ID.",
       "media_types": [
         "movie",
@@ -184,7 +183,7 @@
       "name": "Internet Archive",
       "filename": "provider/internet_archive.py",
       "version": "1.1.0",
-      "sha256": "e92fe4b0a2df5f80a9e23b8410201d1878e7715d8130d69dac2674de45d6be06",
+      "sha256": "6ed1dbe24ab31b53094463a1257edd0571b679e21566bd507511f8fe916081c1",
       "description": "Public domain, classic movies, and historical films from Archive.org.",
       "media_types": [
         "movie"
@@ -195,7 +194,7 @@
       "name": "MegaProvider",
       "filename": "provider/megaprovider.py",
       "version": "1.0.0",
-      "sha256": "3e1da4f562086f5cd0bf1688199171461d7a721e9bbb2fb6b55c689173c1c5ce",
+      "sha256": "4cfc02142dfbf09cfe42797ca54a51429523c68a5f39b9f4ac84554fdf6b4b70",
       "description": "Multi-category catalog indexing and browsing from MegaProvider.",
       "media_types": [
         "movie",
@@ -210,7 +209,7 @@
       "name": "MoviesDrive",
       "filename": "provider/moviesdrive.py",
       "version": "1.0.0",
-      "sha256": "85311e603985ec06a8570300efd8c4d20703ed82d0e0d36ba817a45a93ddc5ed",
+      "sha256": "5b1f9b404c824f3522db8880d6348284ac5f6422bb0431738070ed15d50162fa",
       "description": "Dual audio movies, web series, and anime from MoviesDrive.",
       "media_types": [
         "movie",
@@ -226,7 +225,7 @@
       "name": "MoviesMod",
       "filename": "provider/moviesmod.py",
       "version": "1.0.0",
-      "sha256": "e091bed993db85373c17a318d755e063493a3830b65aa5c876d9cda96e381589",
+      "sha256": "9517bb92df8725105313d32a08be50c8ced53a5ec8ba709abbe2cd355bf38453",
       "description": "Multi-quality movies, dual audio releases, and series from Moviesmod.",
       "media_types": [
         "movie",
@@ -242,7 +241,7 @@
       "name": "NetMirror",
       "filename": "provider/netmirror.py",
       "version": "1.2.1",
-      "sha256": "a72966bc4a4f95115d70a9ac83674e94accb3f4eae1566389a489fcccff28fc7",
+      "sha256": "71ac63f7062afc83983081ea0468aca1a1c4e031140c6fcb33f1336e8e792f56",
       "description": "Movies and web series from netmirror.live",
       "media_types": [
         "movie",
@@ -258,7 +257,7 @@
       "name": "Peachify",
       "filename": "provider/peachify.py",
       "version": "3.3.0",
-      "sha256": "73a2effbc9584fc52e31df0485b7a9b86d6aeebc1c8827919097225a97c62c70",
+      "sha256": "05e3fed2e563a7a2fe3c0e88b3f43b6a54ea557cc491d853418e733585136461",
       "description": "Direct HLS and MP4 streams from the Peachify player (peachify.net) and its Nitno, Vidy and Hexon fallbacks, one per quality.",
       "media_types": [
         "movie",
@@ -273,7 +272,7 @@
       "name": "StreamIMDB",
       "filename": "provider/streamimdb.py",
       "version": "1.3.0",
-      "sha256": "33815635effa8ab048127ce92428c9f9d4c698ec0a10d11e310823b2c7c4c850",
+      "sha256": "d78739348945dc000977c6b1a475576009e42402236ecc285dd9855d31125ad0",
       "description": "Direct HLS streams from streamimdb.ru / imdb.su (vaplayer), looked up by IMDb/TMDB ID; browse streamimdb.ru's movies and TV shows.",
       "media_types": [
         "movie",
@@ -289,7 +288,7 @@
       "name": "Torrentio",
       "filename": "provider/torrentio.py",
       "version": "1.0.0",
-      "sha256": "402417a5441bc688bbf09044cf91940c452bab4119b515d22c717b12b93f889a",
+      "sha256": "828af739f81c5a4d5250f474696f2ebcea409cde36d20ab5538c8b8989599d1a",
       "description": "High-speed torrent streams for movies and TV series from Torrentio.",
       "media_types": [
         "movie",
@@ -304,7 +303,7 @@
       "name": "VegaMovies",
       "filename": "provider/vegamovies.py",
       "version": "1.0.0",
-      "sha256": "58c049e69ecc77b322ba78eac56d6b10dc2a8355757b098cb3f86dc0e1af06a3",
+      "sha256": "b14f5c42a14d2c2c14e5c116bb785df7a35f0addc8d2c7d72bbc171af4879279",
       "description": "Hindi, Bollywood, Hollywood, and web series from VegaMovies.",
       "media_types": [
         "movie",
@@ -320,8 +319,38 @@
       "name": "Vidlink",
       "filename": "provider/vidlink.py",
       "version": "1.0.0",
-      "sha256": "5ab053d85db5e08cd995a77ea18b4d358debda64959cec9f113f150668953c03",
+      "sha256": "ff3cf6afe21ef4942ec6e121824263e50c3816294546a48da481729ab357505a",
       "description": "Direct MP4/HLS streams from Vidlink (vidlink.pro), looked up by TMDB ID.",
+      "media_types": [
+        "movie",
+        "series"
+      ],
+      "capabilities": [
+        "stream"
+      ]
+    },
+    {
+      "id": "custom.vidnest",
+      "name": "VidNest",
+      "filename": "provider/vidnest.py",
+      "version": "1.0.0",
+      "sha256": "62a5ced8b6fb4edf18d663f41ab0349b90b18a6b6b90274352b6a6f936d559b6",
+      "description": "HLS/MP4 streams from VidNest (vidnest.fun) servers, incl. Vidzee and Hindi audio, looked up by TMDB ID.",
+      "media_types": [
+        "movie",
+        "series"
+      ],
+      "capabilities": [
+        "stream"
+      ]
+    },
+    {
+      "id": "custom.vidnext",
+      "name": "VidNext",
+      "filename": "provider/vidnext.py",
+      "version": "1.0.0",
+      "sha256": "d768c2c3990be347361f71f3a0d4be45a04dc5bc70946cd3a34183513229731f",
+      "description": "HLS streams from VidNext (vidnest.pro, the player of videasy.xyz), looked up by TMDB ID.",
       "media_types": [
         "movie",
         "series"
@@ -335,7 +364,7 @@
       "name": "VidRock",
       "filename": "provider/vidrock.py",
       "version": "1.0.1",
-      "sha256": "fb3607923f37ca6dd0be7ee9b3999d0395ab3a7c80af78eb5043b28b4830e9db",
+      "sha256": "0ba63f057f9a1cac4f3e66401c6844bbbc554fb6db6fd4a7e6d4e4c8f5257729",
       "description": "Direct HLS streams from VidRock (vidrock.net) servers, incl. Hindi/Tamil dubs, looked up by TMDB ID.",
       "media_types": [
         "movie",
@@ -350,7 +379,7 @@
       "name": "VidSrc",
       "filename": "provider/vidsrc.py",
       "version": "1.1.0",
-      "sha256": "204db0140de487f8027c77328ab92a4e860029533a419dc36c86c1529f24c6b6",
+      "sha256": "de0afe2d31aace54c683c3e8aea532b7ff0630558a07843a586576e72f1934d6",
       "description": "Direct HLS streams from VidSrc (vidsrc.sh / vidsrc.me, vaplayer), looked up by TMDB/IMDb ID; browse VidSrc's latest movies, TV shows and episodes.",
       "media_types": [
         "movie",
@@ -366,7 +395,7 @@
       "name": "YouTube",
       "filename": "provider/youtube.py",
       "version": "1.2.0",
-      "sha256": "3be5132b3e2408c50706c5fe31fd7ccf36f9c1cfd516d5156c05e3edd46b7825",
+      "sha256": "26509de41a90c9ebfa296bccc9f3fb20755a0f8f3d71f8ff58028346c42dc2d1",
       "description": "Searches YouTube for full movies, classic films, documentaries, and TV series episodes.",
       "media_types": [
         "movie",
@@ -381,7 +410,7 @@
       "name": "YTS",
       "filename": "provider/yts.py",
       "version": "1.2.0",
-      "sha256": "9ab380ce4c8a095d88a7d5b1135d5534ab4704bf54d8a89580a8dab1fb46ac56",
+      "sha256": "d887ba05e9c0d84e865f6302692fb49d731f7f7e44d3839ccb2f91f3f113a6d2",
       "description": "Catalogs (Trending, Popular, Top Rated) and torrent streams from YTS and Popcorn Time",
       "media_types": [
         "movie",
@@ -397,7 +426,7 @@
       "name": "ZinkMovies",
       "filename": "provider/zinkmovies.py",
       "version": "1.0.0",
-      "sha256": "c7c3ebfd337e283ca9364541b54bbdc4f3f182cabf555782b33a4cfb2e4918fb",
+      "sha256": "c8677fc5f51f7ab48192185d674bf5f3167753def5ae366be168631afc3503f9",
       "description": "Movies and TV series streams from Zinkmovies.",
       "media_types": [
         "movie",

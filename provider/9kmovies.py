@@ -1923,7 +1923,6 @@ class Scraper:
     name = "9KMovies"
     version = "1.0.0"
     description = "Hindi, Bollywood, South dubbed movies and series from 9kMovies."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

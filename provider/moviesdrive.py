@@ -1891,7 +1891,6 @@ class Scraper:
     name = "MoviesDrive"
     version = "1.0.0"
     description = "Dual audio movies, web series, and anime from MoviesDrive."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

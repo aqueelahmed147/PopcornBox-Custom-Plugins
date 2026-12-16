@@ -232,7 +232,6 @@ class Scraper:
     version = "1.1.0"
     description = ("Direct HLS streams from VidSrc (vidsrc.sh / vidsrc.me, vaplayer), looked up by TMDB/IMDb ID; "
                    "browse VidSrc's latest movies, TV shows and episodes.")
-    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

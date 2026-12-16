@@ -44,7 +44,6 @@ class Scraper:
     name = "CineJoy"
     version = "1.0.0"
     description = "Movie and series streams from luffy's Cinejoy provider (requires wasmtime and cryptography)."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

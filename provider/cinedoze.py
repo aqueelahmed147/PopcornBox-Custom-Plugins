@@ -1865,7 +1865,6 @@ class Scraper:
     name = "CineDoze"
     version = "1.0.0"
     description = "Hindi, South Indian, and Hollywood movies and series from CineDoze."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

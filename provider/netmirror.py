@@ -295,7 +295,6 @@ class Scraper:
     name = "NetMirror"
     version = "1.2.1"
     description = "Movies and web series from netmirror.live"
-    author = "PopcornBox"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
     lookup = "id"

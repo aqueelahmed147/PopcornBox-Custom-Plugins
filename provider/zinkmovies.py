@@ -1891,7 +1891,6 @@ class Scraper:
     name = "ZinkMovies"
     version = "1.0.0"
     description = "Movies and TV series streams from Zinkmovies."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

@@ -88,7 +88,6 @@ class Scraper:
     name = "YouTube"
     version = "1.2.0"
     description = "Searches YouTube for full movies, classic films, documentaries, and TV series episodes."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream"]
     # Ask PopcornBox for the title's language, country, networks and cast

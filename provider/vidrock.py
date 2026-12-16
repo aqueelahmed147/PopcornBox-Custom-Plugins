@@ -209,7 +209,6 @@ class Scraper:
     name = "VidRock"
     version = "1.0.1"
     description = "Direct HLS streams from VidRock (vidrock.net) servers, incl. Hindi/Tamil dubs, looked up by TMDB ID."
-    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream"]
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

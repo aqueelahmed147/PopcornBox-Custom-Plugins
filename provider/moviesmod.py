@@ -1891,7 +1891,6 @@ class Scraper:
     name = "MoviesMod"
     version = "1.0.0"
     description = "Multi-quality movies, dual audio releases, and series from Moviesmod."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

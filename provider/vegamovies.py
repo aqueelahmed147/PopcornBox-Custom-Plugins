@@ -1903,7 +1903,6 @@ class Scraper:
     name = "VegaMovies"
     version = "1.0.0"
     description = "Hindi, Bollywood, Hollywood, and web series from VegaMovies."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

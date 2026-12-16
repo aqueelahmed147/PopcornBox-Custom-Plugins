@@ -1846,7 +1846,6 @@ class Scraper:
     name = "HDHub4u"
     version = "1.0.0"
     description = "Bollywood, Hollywood, and South Hindi Dubbed movies from HDhub4u."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

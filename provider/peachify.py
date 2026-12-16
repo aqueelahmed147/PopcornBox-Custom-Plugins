@@ -654,7 +654,6 @@ class Scraper:
     name = "Peachify"
     version = "3.3.0"
     description = "Direct HLS and MP4 streams from the Peachify player (peachify.net) and its Nitno, Vidy and Hexon fallbacks, one per quality."
-    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream"]
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

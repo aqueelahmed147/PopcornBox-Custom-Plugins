@@ -1846,7 +1846,6 @@ class Scraper:
     name = "4KHDHub"
     version = "1.0.0"
     description = "4K UHD, 1080p, and HEVC movies and web series from FourKHDHub."
-    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 
