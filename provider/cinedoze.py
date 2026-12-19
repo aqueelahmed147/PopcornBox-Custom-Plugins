@@ -727,6 +727,22 @@ def extract_gofile(url):
     except Exception:
         return []
 
+def _decode_voe_config(page_html):
+    """VOE's player settings: an obfuscated string in a JSON script tag."""
+    for script in re.findall(r"<script[^>]*application/json[^>]*>(.*?)</script>", page_html or "", re.S | re.I):
+        try:
+            text = codecs.decode(json.loads(script)[0], "rot13")
+            for junk in ("@$", "^^", "~@", "%?", "*~", "!!", "#&", "_"):
+                text = text.replace(junk, "")
+            text = base64.b64decode(text + "=" * (-len(text) % 4)).decode("latin-1")
+            text = "".join(chr(ord(c) - 3) for c in text)[::-1]
+            config = json.loads(base64.b64decode(text + "=" * (-len(text) % 4)))
+            if isinstance(config, dict):
+                return config
+        except Exception:
+            continue
+    return {}
+
 def extract_voe(url):
     if not url:
         return []
@@ -736,6 +752,15 @@ def extract_voe(url):
         if m:
             url = m.group(1)
             html = _http_get_text(url, headers={"Referer": url}, timeout=7.0)
+        source = _decode_voe_config(html).get("source")
+        if source:
+            return [{
+                "name": "VOE",
+                "url": source,
+                "headers": {"User-Agent": DEFAULT_USER_AGENT, "Referer": url},
+                "is_hls": True,
+                "is_dash": False,
+            }]
         m_hls = re.search(r"['\"](?:hls|file)['\"]\s*:\s*['\"](https?://[^'\"]+master\.m3u8[^'\"]*)['\"]", html)
         if m_hls:
             return [{
@@ -824,7 +849,22 @@ def _fetch_hubcloud_page(url, referer=None):
     return "", url
 
 
-def _extract_hubcloud_sources(url, referer=None):
+def _vcloud_next_url(page_html):
+    """The link-list address on a V-Cloud page: var url = '...' or
+    var url = atob(atob('...'))."""
+    m = re.search(r"var\s+url\s*=\s*((?:atob\(\s*)*)['\"]([^'\"]+)['\"]", page_html or "")
+    if not m:
+        return ""
+    value = m.group(2)
+    try:
+        for _ in range(m.group(1).count("atob")):
+            value = base64.b64decode(value + "=" * (-len(value) % 4)).decode("utf-8")
+    except Exception:
+        return ""
+    return value if value.startswith("http") else ""
+
+
+def _extract_hubcloud_sources(url, referer=None, _depth=0):
     sources = []
     try:
         if any(k in url.lower() for k in ["nexdrive.", "fastdl.", "vcloud."]):
@@ -832,7 +872,10 @@ def _extract_hubcloud_sources(url, referer=None):
             if "nexdrive." in url:
                 m_fast = re.search(r'href=[\"\'](https?://fastdl\.[^\"\']+)[\"\']', html)
                 if m_fast:
-                    return _extract_hubcloud_sources(m_fast.group(1), referer=url)
+                    return _extract_hubcloud_sources(m_fast.group(1), referer=url, _depth=_depth)
+                m_vcloud = re.search(r'href=[\"\'](https?://vcloud\.[^\"\']+)[\"\']', html)
+                if m_vcloud and _depth < 2:
+                    return _extract_hubcloud_sources(m_vcloud.group(1), referer=url, _depth=_depth + 1)
             m_link = re.search(r'link=(https?://[^\"\'\s;]+)', html)
             if m_link:
                 sources.append({
@@ -844,6 +887,11 @@ def _extract_hubcloud_sources(url, referer=None):
                     "is_dash": False,
                 })
                 return sources
+            if "vcloud." in url.lower():
+                next_url = _vcloud_next_url(html)
+                if not next_url:
+                    return []
+                referer, url = url, next_url
 
         if "hubdrive." in url.lower():
             html = _http_get_text(url, headers={"Referer": referer or url}, timeout=8.0)
@@ -872,6 +920,11 @@ def _extract_hubcloud_sources(url, referer=None):
                 return []
 
         html = _http_get_text(url, headers={"Referer": referer or url}, timeout=8.0)
+        # The PixelDrain button holds a placeholder; a script sets the real link.
+        m_pxl = re.search(r'var\s+pxl\s*=\s*[\"\'](https?://[^\"\']+)[\"\']', html)
+        if m_pxl:
+            html = re.sub(r'(<a[^>]+href=[\"\'])[^\"\']*([\"\'][^>]*id=[\"\']pxl-1[\"\'])',
+                          lambda m: m.group(1) + m_pxl.group(1) + m.group(2), html)
         dl_matches = re.findall(r'<a[^>]+href=[\"\']([^\"\']+)[\"\'][^>]*>(.*?)</a>', html, re.DOTALL)
         for dl_href, dl_text in dl_matches:
             dl_clean = re.sub(r'<[^>]+>', '', dl_text).strip()
@@ -896,7 +949,15 @@ def _extract_hubcloud_sources(url, referer=None):
             elif any(k in dl_upper for k in ["FAST CLOUD", "DOWNLOAD", "FSL", "DIRECT"]) or any(k in full_dl.lower() for k in ["/drive/", "/download/", "workers.dev"]):
                 resolved = _resolve_hubcloud_redirect(full_dl)
                 res_lower = resolved.lower() if resolved else ""
-                if not resolved or any(bad in res_lower for bad in ("t.me/", "telegram.me/", "pages.dev/")):
+                # fuckingfast.net ("Buzz Server") is a web page behind a browser check.
+                if not resolved or any(bad in res_lower for bad in ("t.me/", "telegram.me/", "pages.dev/", "fuckingfast.net/")):
+                    continue
+                if urllib.parse.urlsplit(resolved).path in ("", "/"):  # a site's home page
+                    continue
+                if re.match(r"https?://hubcloud\.[^/]+/(?:drive|video)/", res_lower):
+                    # Another HubCloud file page, not a file.
+                    if _depth < 2 and not res_lower.endswith("/admin"):
+                        sources.extend(_extract_hubcloud_sources(resolved, referer=url, _depth=_depth + 1))
                     continue
                 if "hubcdn." in res_lower:
                     direct = _extract_hubcdn_direct(resolved, referer=url)
@@ -1175,7 +1236,7 @@ def extract_video_streams(url, referer=None):
         return extract_gofile(url)
     if "savefiles." in u_lower or "streamhls." in u_lower:
         return extract_packed_jw_host(url, "SaveFiles")
-    if "lplaygo." in u_lower or "lulustream." in u_lower or "luluvdo." in u_lower:
+    if any(k in u_lower for k in ("lplaygo.", "lulustream.", "luluvdo.", "luplaylu.")):
         return extract_packed_jw_host(url, "LuluStream")
     if "voe.sx" in u_lower or "/e/" in u_lower and "voe" in u_lower:
         return extract_voe(url)
@@ -1863,8 +1924,9 @@ def execute_provider_streams(provider, imdb_id=None, media_type="movie", season=
 class Scraper:
     id = "custom.cinedoze"
     name = "CineDoze"
-    version = "1.0.0"
+    version = "1.0.1"
     description = "Hindi, South Indian, and Hollywood movies and series from CineDoze."
+    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
 

@@ -203,6 +203,7 @@ class Scraper:
     name = "Internet Archive"
     version = "1.1.0"
     description = "Public domain, classic movies, and historical films from Archive.org."
+    author = "PopcornBox Community"
     media_types = ["movie"]
 
     catalog_sections = [

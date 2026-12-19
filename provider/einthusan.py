@@ -195,6 +195,7 @@ class Scraper:
     name = "Einthusan"
     version = "1.1.0"
     description = "Catalogs and direct MP4/HLS streams from Einthusan across Hindi, Tamil, Telugu, Malayalam, Kannada, and Bengali."
+    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
     lookup = "id"  # streams are looked up strictly by IMDb ID or Einthusan catalog ID, never by title

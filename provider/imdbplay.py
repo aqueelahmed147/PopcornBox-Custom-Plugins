@@ -32,11 +32,6 @@ _VIDBOLT = "https://vidbolt.xyz"
 _SERVERS = ("orion", "callisto", "luna", "quantum", "vega", "dracula", "stray")
 # Servers whose "language" is a fixed default, not the file's audio.
 _UNLABELLED_SERVERS = ("stray",)
-# Servers (MovieBox files) that call a title's own audio "English": their
-# dubs carry their language, the original-language file says "English"
-# (Permafrost, a Swedish film, even tags its audio track "eng").
-_ORIGINAL_AS_ENGLISH_SERVERS = ("atlas",)
-_AUDIO_NAME_RE = re.compile(r'#EXT-X-MEDIA:(?=[^\n]*TYPE=AUDIO)[^\n]*?NAME="([^"]+)"')
 _FALLBACK_TMDB_KEY = "b030404650f279792a8d3287232358e3"
 
 try:
@@ -123,38 +118,6 @@ def _clean_id(raw_id):
     return val.split(":", 1)[0].split("/", 1)[0].strip()
 
 
-def _original_language(tmdb, is_series):
-    """The title's original language code from TMDB ("sv"), "" if unknown."""
-    endpoint = "tv" if is_series else "movie"
-    meta = _fetch_json(
-        f"https://api.themoviedb.org/3/{endpoint}/{tmdb}?api_key={_get_tmdb_key()}",
-        timeout=3.5,
-    )
-    return str(meta.get("original_language") or "").strip().lower() if isinstance(meta, dict) else ""
-
-
-def _master_audio_names(master):
-    """Audio track names an HLS master declares, the default first."""
-    names = []
-    default = re.search(r'#EXT-X-MEDIA:(?=[^\n]*TYPE=AUDIO)(?=[^\n]*DEFAULT=YES)[^\n]*?NAME="([^"]+)"',
-                        master or "")
-    for name in ([default.group(1)] if default else []) + _AUDIO_NAME_RE.findall(master or ""):
-        name = name.strip()
-        if name and name not in names:
-            names.append(name)
-    return names
-
-
-def _best_quality(qualities):
-    """The highest of ["1080p", "720p", ...], or ""."""
-    best = 0
-    for q in qualities or []:
-        m = re.match(r"(\d{3,4})p", str(q))
-        if m:
-            best = max(best, int(m.group(1)))
-    return f"{best}p" if best else ""
-
-
 def _resolve_tmdb_and_label(imdb_id, tmdb_id, is_series, season, episode, title=None, year=None):
     tmdb = _clean_id(tmdb_id)
     if not tmdb.isdigit():
@@ -227,8 +190,9 @@ def _resolve_tmdb_and_label(imdb_id, tmdb_id, is_series, season, episode, title=
 class Scraper:
     id = "custom.imdbplay"
     name = "IMDbPlay"
-    version = "1.2.0"
+    version = "1.1.0"
     description = "Direct streams (VidBolt servers) used by imdbplay.tech, looked up by TMDB ID."
+    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream"]
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title
@@ -290,17 +254,16 @@ class Scraper:
 
         out = []
         seen = set()
-        original_language = None  # asked only when a server says "English"
+        stream_headers = {
+            "User-Agent": _USER_AGENT,
+            "Referer": f"{_VIDBOLT}/",
+            "Origin": _VIDBOLT,
+        }
 
         for entry in results:
             if not entry:
                 continue
             server, stream = entry
-            stream_headers = {"User-Agent": _USER_AGENT, "Origin": _VIDBOLT}
-            if not stream.get("noReferrer"):
-                # Atlas says noReferrer: its CDN (hakunaymatata.com) answers
-                # 429 to vidbolt.xyz's Referer.
-                stream_headers["Referer"] = f"{_VIDBOLT}/"
             # Stray labels every source "English" (a Tamil film, 3 Idiots)
             # and its playlist names no audio track: an unlabelled stream is
             # then shown and ranked as the title's own language instead.
@@ -321,21 +284,6 @@ class Scraper:
                     continue
                 seen.add(url)
                 quality = str(src.get("quality") or "Auto")
-                language = str(src.get("language") or "").strip() if trust_language else ""
-                if (language.lower() == "english" and server in _ORIGINAL_AS_ENGLISH_SERVERS):
-                    if original_language is None:
-                        original_language = _original_language(tmdb, series)
-                    if original_language and original_language != "en":
-                        # The title's own audio: left unlabelled, so it is
-                        # shown and ranked as the title's language.
-                        language = ""
-                audio_names = _master_audio_names(src.get("master")) if isinstance(src, dict) else []
-                if audio_names and not language:
-                    # Orion's "Auto" master carries every dub (English,
-                    # Swedish...): name them so each language finds it.
-                    language = "Audio: " + ", ".join(audio_names)
-                if quality.lower() == "auto":
-                    quality = _best_quality(src.get("qualities")) or quality
                 is_mp4 = str(src.get("kind") or "").lower() == "mp4" or bool(
                     re.search(r"\.mp4(\?|$)", url, re.IGNORECASE)
                 )
@@ -348,7 +296,7 @@ class Scraper:
                     for part in (
                         quality,
                         fmt,
-                        language,
+                        str(src.get("language") or "").strip() if trust_language else "",
                         "HEVC" if str(src.get("hevc") or "").lower() == "true" else "",
                     )
                     if part

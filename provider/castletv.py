@@ -935,6 +935,7 @@ class Scraper:
     name = "CastleTV"
     version = "1.0.0"
     description = "Turkish, Asian, and international movies and series from CastleTV."
+    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ['stream', 'catalog']
 

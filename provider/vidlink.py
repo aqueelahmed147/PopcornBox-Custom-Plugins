@@ -156,6 +156,7 @@ class Scraper:
     name = "Vidlink"
     version = "1.0.0"
     description = "Direct MP4/HLS streams from Vidlink (vidlink.pro), looked up by TMDB ID."
+    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream"]
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

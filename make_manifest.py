@@ -23,7 +23,6 @@ REPO = {
     "type": "popcornbox-python",
     "name": "PopcornBox Plugins",
     "version": "1.0.0",
-    "author": "Aqueel Ahmed",
     "description": "Custom stream and catalog plugins for PopcornBox",
 }
 PLUGIN_DIR = "provider"

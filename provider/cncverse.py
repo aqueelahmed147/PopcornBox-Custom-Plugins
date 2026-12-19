@@ -886,6 +886,7 @@ class Scraper:
     name = "CNCVerse"
     version = "1.0.0"
     description = "Movies, series, and cartoons from CNCVerse."
+    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ['stream']
 

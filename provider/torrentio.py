@@ -173,6 +173,7 @@ class Scraper:
     name = "Torrentio"
     version = "1.0.0"
     description = "High-speed torrent streams for movies and TV series from Torrentio."
+    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ['stream']
     lookup = "id"  # streams are looked up strictly by IMDb/TMDB ID, never by title

@@ -330,6 +330,7 @@ class Scraper:
     version = "1.3.0"
     description = ("Direct HLS streams from streamimdb.ru / imdb.su (vaplayer), looked up by IMDb/TMDB ID; "
                    "browse streamimdb.ru's movies and TV shows.")
+    author = "PopcornBox custom plugin"
     media_types = ["movie", "series"]
     capabilities = ["stream", "catalog"]
     catalog_sections = [

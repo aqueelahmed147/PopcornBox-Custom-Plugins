@@ -173,6 +173,7 @@ class Scraper:
     name = "MegaProvider"
     version = "1.0.0"
     description = "Multi-category catalog indexing and browsing from MegaProvider."
+    author = "PopcornBox Community"
     media_types = ["movie", "series"]
     capabilities = ['catalog']
 
